@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultMods | Simple & Fast</title>
+    <style>
+        :root { --main: #ff8c00; --bg: #0f0f0f; --card: #1a1a1a; }
+        body { background: var(--bg); color: #fff; font-family: 'Inter', sans-serif; margin: 0; padding: 20px; }
+        
+        header { text-align: center; margin-bottom: 30px; }
+        .logo { font-size: 2rem; font-weight: 800; color: var(--main); letter-spacing: -1px; }
+
+        /* Game Toggles */
+        .filter-nav { display: flex; justify-content: center; gap: 10px; margin-bottom: 30px; }
+        .filter-btn { background: var(--card); border: 1px solid #333; color: #888; padding: 10px 20px; border-radius: 20px; cursor: pointer; }
+        .filter-btn.active { border-color: var(--main); color: white; }
+
+        /* The Grid */
+        .mod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; }
+        .mod-card { background: var(--card); padding: 20px; border-radius: 12px; position: relative; }
+        .badge { font-size: 0.6rem; background: #333; padding: 4px 8px; border-radius: 5px; text-transform: uppercase; margin-bottom: 10px; display: inline-block; }
+        .ps5-badge { background: #0070d1; color: white; }
+
+        /* Request Button */
+        .req-btn { width: 100%; background: var(--main); color: #000; border: none; padding: 12px; border-radius: 8px; font-weight: bold; margin-top: 15px; cursor: pointer; }
+        
+        /* Modal for Request */
+        #requestModal { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #222; padding: 30px; border-radius: 15px; border: 1px solid var(--main); z-index: 100; width: 90%; max-width: 400px; }
+        input { width: 100%; padding: 10px; margin: 10px 0; background: #333; border: none; color: white; border-radius: 5px; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">VAULTMODS</div>
+    <p style="color: #666;">Select a game and grab your loot.</p>
+</header>
+
+<div class="filter-nav">
+    <button class="filter-btn active">Borderlands 4</button>
+    <button class="filter-btn">Borderlands 3</button>
+</div>
+
+<div class="mod-grid">
+    <div class="mod-card">
+        <span class="badge ps5-badge">PS5 + PC</span>
+        <h3 style="margin: 5px 0;">Max Level Save (C4SH)</h3>
+        <p style="font-size: 0.9rem; color: #aaa;">Level 60 Save with all Pearlescents from the Mad Ellie DLC.</p>
+        <button class="req-btn" onclick="openModal('Max Level Save')">Get Mod</button>
+    </div>
+
+    <div class="mod-card">
+        <span class="badge">PC ONLY</span>
+        <h3 style="margin: 5px 0;">UE5 Stutter Fix</h3>
+        <p style="font-size: 0.9rem; color: #aaa;">Improves FPS in Kairos by 15%. Requires latest BL4 patch.</p>
+        <button class="req-btn" onclick="window.location.href='#download'">Download</button>
+    </div>
+</div>
+
+<div id="requestModal">
+    <h3 id="modTitle">Request Mod</h3>
+    <input type="text" id="userName" placeholder="Your PSN / Shift Name">
+    <button class="req-btn" onclick="submitToDiscord()">Send to Discord</button>
+    <button style="background:none; color:#666; border:none; width:100%; margin-top:10px; cursor:pointer;" onclick="closeModal()">Cancel</button>
+</div>
+
+<script>
+    function openModal(title) {
+        document.getElementById('modTitle').innerText = "Request: " + title;
+        document.getElementById('requestModal').style.display = 'block';
+    }
+    function closeModal() { document.getElementById('requestModal').style.display = 'none'; }
+
+    async function submitToDiscord() {
+        const webhook = "YOUR_DISCORD_WEBHOOK_URL";
+        const name = document.getElementById('userName').value;
+        const mod = document.getElementById('modTitle').innerText;
+
+        await fetch(webhook, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({
+                content: `🚀 **New Website Request**\n**User:** ${name}\n**Mod:** ${mod}`
+            })
+        });
+        alert("Request Sent! Check Discord for updates.");
+        closeModal();
+    }
+</script>
+
+</body>
+</html>
